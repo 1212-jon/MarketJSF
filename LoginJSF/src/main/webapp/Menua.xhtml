@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html">
+<h:head>
+    <title>Market JSF - Menua</title>
+    <h:outputStylesheet library="css" name="estiloa.css" />
+</h:head>
+<h:body>
+    <div class="orri-kutxa">
+        <h2>Merkatua: Aukeratu eragiketa</h2>
+
+        <h:form>
+            <div class="ekintza-barra">
+                <h:commandButton value="Eskaintza sortu" action="SortuEskaintza?faces-redirect=true" />
+                <h:commandButton value="Eskaintzak kontsultatu" action="KontsultatuEskaintzak?faces-redirect=true" />
+                <h:commandButton value="PREZIOAREN bidez ESKAINTZAK BILATU" action="BilatuPrezioArabera?faces-redirect=true" />
+                <h:commandButton value="Nire eskaintzak (ikusi / ezabatu)" action="NireEskaintzak?faces-redirect=true" />
+                <h:commandButton value="Saioa itxi" action="#{loginBean.irten()}" immediate="true" />
+            </div>
+
+            <br />
+            <h:messages style="color:red;" />
+        </h:form>
+    </div>
+</h:body>
+</html>

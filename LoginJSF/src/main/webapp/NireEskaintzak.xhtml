@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui">
+
+<h:head>
+    <title>Nire eskaintzak (ikusi / ezabatu)</title>
+</h:head>
+
+<h:body>
+    <h:form id="nireEskaintzakForm">
+        <p:growl id="mezuak" showDetail="true" />
+
+        <p:panel header="Nire eskaintzak (ikusi / ezabatu) (#{loginBean.email})">
+            <p:dataTable id="taula" var="p" value="#{nireEskaintzakBean.nireEskaintzak}"
+                         emptyMessage="Oraindik ez duzu eskaintzarik argitaratu.">
+
+                <p:column headerText="Titulua">
+                    <h:outputText value="#{p.titulua}" />
+                </p:column>
+
+                <p:column headerText="Deskribapena">
+                    <h:outputText value="#{p.deskribapena}" />
+                </p:column>
+
+                <p:column headerText="Prezioa">
+                    <h:outputText value="#{p.prezioa} €" />
+                </p:column>
+
+                <p:column headerText="Argitaratze data">
+                    <h:outputText value="#{p.argitaratzeData}">
+                        <f:convertDateTime pattern="yyyy-MM-dd" />
+                    </h:outputText>
+                </p:column>
+
+                <p:column headerText="Ekintzak" style="width: 140px; text-align: center;">
+                    <p:commandButton value="Ezabatu" icon="pi pi-trash"
+                                     styleClass="ui-button-danger"
+                                     action="#{nireEskaintzakBean.ezabatuEskaintza(p)}"
+                                     update=":nireEskaintzakForm:taula :nireEskaintzakForm:mezuak" />
+                </p:column>
+            </p:dataTable>
+
+            <br />
+            <p:button value="Itzuli Menura" outcome="/Menua.xhtml" icon="pi pi-arrow-left" />
+            <p:commandButton value="Saioa Itxi" action="#{loginBean.irten()}" immediate="true" icon="pi pi-sign-out" />
+        </p:panel>
+    </h:form>
+</h:body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html">
+<h:head>
+    <title>Market JSF - Erregistratu</title>
+    <h:outputStylesheet library="css" name="estiloa.css" />
+</h:head>
+<h:body>
+    <div class="orri-kutxa">
+        <h2>Erabiltzaile berria erregistratu</h2>
+
+        <h:form>
+            <h:panelGrid columns="2" cellpadding="5">
+                <h:outputLabel value="Izena:" for="izena" />
+                <h:inputText id="izena" value="#{erregistratuBean.izena}" required="true"
+                             requiredMessage="Izena derrigorrezkoa da." />
+
+                <h:outputLabel value="Posta elektronikoa:" for="email" />
+                <h:inputText id="email" value="#{erregistratuBean.email}" required="true"
+                             requiredMessage="Posta elektronikoa derrigorrezkoa da." />
+
+                <h:outputLabel value="Pasahitza:" for="pass" />
+                <h:inputSecret id="pass" value="#{erregistratuBean.password}" required="true"
+                               requiredMessage="Pasahitza derrigorrezkoa da." />
+            </h:panelGrid>
+
+            <div class="ekintza-barra">
+                <h:commandButton value="Erregistratu" action="#{erregistratuBean.erregistratu}" />
+                <h:commandButton value="Atzera (Saioa hasi)" action="#{erregistratuBean.atzera}" immediate="true" />
+            </div>
+
+            <br />
+            <h:messages infoStyle="color:green;" errorStyle="color:red;" />
+        </h:form>
+    </div>
+</h:body>
+</html>

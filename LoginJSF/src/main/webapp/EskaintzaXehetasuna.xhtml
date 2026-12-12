@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+<h:head>
+    <title>Eskaintzaren Xehetasunak</title>
+    <h:outputStylesheet library="css" name="estiloa.css" />
+</h:head>
+<h:body>
+    <div class="orri-kutxa">
+        <h2>Eskaintzaren Xehetasunak</h2>
+
+        <h:form rendered="#{not empty kontsultatuEskaintzakBean.aukeratutakoEskaintza}">
+            <h:panelGrid columns="2" cellpadding="8" border="1">
+                <h:outputLabel value="Izenburua:" />
+                <h:outputText value="#{kontsultatuEskaintzakBean.aukeratutakoEskaintza.titulua}" />
+
+                <h:outputLabel value="Deskribapena:" />
+                <h:outputText value="#{kontsultatuEskaintzakBean.aukeratutakoEskaintza.deskribapena}" />
+
+                <h:outputLabel value="Prezioa (€):" />
+                <h:outputText value="#{kontsultatuEskaintzakBean.aukeratutakoEskaintza.prezioa}" />
+
+                <h:outputLabel value="Argitalpen-data:" />
+                <h:outputText value="#{kontsultatuEskaintzakBean.aukeratutakoEskaintza.argitaratzeData}">
+                    <f:convertDateTime pattern="yyyy-MM-dd" type="date" />
+                </h:outputText>
+            </h:panelGrid>
+
+            <h:panelGroup layout="block" rendered="#{not empty kontsultatuEskaintzakBean.aukeratutakoEskaintza.irudia}">
+                <h3>Argazkia</h3>
+                <h:graphicImage value="/images/#{kontsultatuEskaintzakBean.aukeratutakoEskaintza.irudia}"
+                                width="400" style="max-width: 100%; height: auto; border-radius: 6px;" />
+            </h:panelGroup>
+
+            <div class="ekintza-barra">
+                <h:commandButton value="Kontsultara itzuli" action="/KontsultatuEskaintzak.xhtml?faces-redirect=true" />
+                <h:commandButton value="Menura itzuli" action="/Menua.xhtml?faces-redirect=true" />
+            </div>
+        </h:form>
+
+        <h:outputText value="Ez da eskaintzarik aukeratu."
+                      rendered="#{empty kontsultatuEskaintzakBean.aukeratutakoEskaintza}" />
+    </div>
+</h:body>
+</html>

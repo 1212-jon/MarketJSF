@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:p="http://primefaces.org/ui">
+<h:head>
+    <title>Sortu Eskaintza</title>
+    <h:outputStylesheet library="css" name="estiloa.css" />
+</h:head>
+<h:body>
+    <div class="orri-kutxa">
+        <h2>Sortu Eskaintza</h2>
+
+        <h:form enctype="multipart/form-data">
+            <p:growl id="growl" showDetail="true" life="4000" />
+            <p:messages id="messages" globalOnly="false" closable="true" />
+
+            <p:panelGrid columns="2" cellpadding="6">
+                <p:outputLabel value="Izenburua:" for="title" />
+                <p:inputText id="title" value="#{sortuEskaintzaBean.title}" required="true"
+                             requiredMessage="Izenburua derrigorrezkoa da." />
+
+                <p:outputLabel value="Deskribapena:" for="description" />
+                <p:inputTextarea id="description" value="#{sortuEskaintzaBean.description}" rows="3" cols="30"
+                                 required="true" requiredMessage="Deskribapena derrigorrezkoa da." />
+
+                <p:outputLabel value="Egoera:" for="status" />
+                <p:selectOneMenu id="status" value="#{sortuEskaintzaBean.selectedStatus}">
+                    <f:selectItems value="#{sortuEskaintzaBean.statusList}" />
+                </p:selectOneMenu>
+
+                <p:outputLabel value="Prezioa (€):" for="price" />
+                <p:inputNumber id="price" value="#{sortuEskaintzaBean.price}" required="true"
+                               requiredMessage="Prezioa derrigorrezkoa da."
+                               minValue="0.01" symbol=" €" symbolPosition="s"
+                               decimalSeparator="," thousandSeparator="." />
+
+                <p:outputLabel value="Argitalpen-data:" for="pubDate" />
+                <p:datePicker id="pubDate" value="#{sortuEskaintzaBean.publicationDate}"
+                              pattern="yyyy-MM-dd" showIcon="true" />
+
+                <p:outputLabel value="Irudia:" for="image" />
+                <p:fileUpload id="image" value="#{sortuEskaintzaBean.uploadedFile}"
+                              mode="simple" skinSimple="true" accept="image/*" />
+            </p:panelGrid>
+
+            <div class="ekintza-barra">
+                <p:commandButton value="Sortu eskaintza" action="#{sortuEskaintzaBean.sortuEskaintza}"
+                                 ajax="false" icon="pi pi-check" />
+                <p:commandButton value="Menura itzuli" action="/Menua.xhtml?faces-redirect=true"
+                                 immediate="true" ajax="false" />
+                <p:commandButton value="Saioa itxi" action="#{loginBean.irten()}"
+                                 immediate="true" ajax="false" />
+            </div>
+        </h:form>
+
+        <br />
+        <h:outputText value="#{sortuEskaintzaBean.message}" rendered="#{not empty sortuEskaintzaBean.message}" />
+    </div>
+</h:body>
+</html>
